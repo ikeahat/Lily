@@ -99,6 +99,17 @@ moves, the player remains at his current position.
         return position
 
 
+def exit_game():
+    """
+    Exiting the program with waiting for user interaction
+    """
+
+    command = 'read -rsp'
+    if os.name in ('nt', 'dos'):
+        command = 'pause'
+    os.system(command)
+
+
 def clear_console():
     """
     Keeping the console refreshed and cleans up the mess from previous moves.
@@ -159,11 +170,13 @@ def treasure_hunter_game():
         # Victory condition
         if player_position == treasure:
             print("You won. Nice.")
+            exit_game()
             break
         # Defeat condition
         if moves == 0:
             print("""No more moves. In Germany we say: Würd' mir stinken,\n 
                   and I think that's beautiful.""")
+            exit_game()
             break
 
 
