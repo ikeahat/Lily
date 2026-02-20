@@ -1,4 +1,5 @@
 import random
+import os
 
 def opening_text():
     '''
@@ -59,7 +60,7 @@ line and fields are separated by spaces.
         print("\n")
 
 
-def move_player(position, direction, game_map, obstacles):
+def move_player(position, direction, game_map):
     '''
     Calculates the player's new position based on the direction entered.
 The function prevents movement outside the map or into obstacles. In case of invalid
@@ -98,6 +99,16 @@ moves, the player remains at his current position.
         return position
 
 
+def clear_console():
+    """
+    Keeping the console refreshed and cleans up the mess from previous moves.
+    """
+    command = 'clear'
+    if os.name in ('nt', 'dos'):
+        command = 'cls'
+    os.system(command)
+
+
 def treasure_hunter_game():
     '''
     Controls the entire game:
@@ -134,6 +145,7 @@ def treasure_hunter_game():
             # Checks if input is valid.
             if player_move in "rlou":
                 move_direction = player_move
+                clear_console()
                 break
             # Enter "q" to quit
             elif player_move == "q":
@@ -143,7 +155,7 @@ def treasure_hunter_game():
         # Decreases amount of moves left.
         moves -= 1
         print("moves left:", moves, "\n")
-        player_position = move_player(player_position, move_direction, map, obstacles)
+        player_position = move_player(player_position, move_direction, map)
         # Victory condition
         if player_position == treasure:
             print("You won. Nice.")
